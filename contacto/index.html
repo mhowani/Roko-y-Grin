@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto: escribe a Los Ñam Ñam</title>
+<meta name="description" content="¿Tienes una pregunta o un comentario sobre los cuentos de Roko y Grin? Escríbenos con este formulario de contacto.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14123a">
+<link rel="canonical" href="https://mhowani.github.io/Roko-y-Grin/contacto/">
+<link rel="icon" type="image/png" href="https://mhowani.github.io/Roko-y-Grin/img/roko.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Los Ñam Ñam">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Contacto: escribe a Los Ñam Ñam">
+<meta property="og:url" content="https://mhowani.github.io/Roko-y-Grin/contacto/">
+<meta property="og:image" content="https://mhowani.github.io/Roko-y-Grin/historias/01-llegada-a-la-tierra/img/aterrizaje.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="back-bar"><a href="../">← Todas las historias</a></nav>
+
+<header class="cover short" id="inicio">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <img class="logo" src="../img/logo.png" alt="Los Ñam Ñam" width="1492" height="619">
+    <h1>Contacto</h1>
+    <p class="subtitle">¿Una pregunta, una idea o un dibujo para Roko y Grin? ¡Cuéntanoslo!</p>
+  </div>
+</header>
+
+<main>
+<section class="contact" aria-labelledby="t-contacto">
+  <h2 id="t-contacto">Escríbenos</h2>
+
+  <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="f4cab73d-0db0-4245-bb52-8619df2aba13">
+    <input type="hidden" name="subject" value="Mensaje desde la web Los Ñam Ñam">
+    <input type="hidden" name="from_name" value="Web Los Ñam Ñam">
+    <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label for="c-nombre">Tu nombre</label>
+    <input id="c-nombre" name="name" type="text" required autocomplete="name" maxlength="80">
+
+    <label for="c-email">Tu correo electrónico</label>
+    <input id="c-email" name="email" type="email" required autocomplete="email" maxlength="120">
+
+    <label for="c-mensaje">Tu mensaje</label>
+    <textarea id="c-mensaje" name="message" rows="6" required maxlength="2000"></textarea>
+
+    <label class="check">
+      <input type="checkbox" name="privacidad" value="aceptada" required>
+      <span>Si soy menor de edad, un adulto me ha dado permiso para escribir. He leído el <a href="#privacidad">aviso de privacidad</a>.</span>
+    </label>
+
+    <button class="btn" type="submit">Enviar mensaje</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside class="privacy" id="privacidad" aria-labelledby="t-priv">
+    <h3 id="t-priv">Aviso de privacidad</h3>
+    <p>Usamos tu nombre, tu correo y tu mensaje solo para poder responderte. No los publicamos, no los vendemos y no los usamos para enviarte publicidad.</p>
+    <p>El mensaje se envía a través del servicio Web3Forms, que lo reenvía por correo al responsable de esta web. Puedes pedir que borremos tu mensaje o tus datos escribiéndonos por este mismo formulario.</p>
+    <p>Si eres menor de edad, pide permiso a un adulto antes de escribir y no incluyas datos como tu dirección o tu teléfono.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="site-foot">
+  <p>Los Ñam Ñam · Historias de Ñamlandia</p>
+  <a href="../">Todas las historias</a> · <a href="#inicio">Volver arriba</a>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('contact-form'),s=document.getElementById('form-status');
+  if(!f||!window.fetch)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button');b.disabled=true;s.className='';s.textContent='Enviando…';
+    fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json().then(function(d){return{ok:r.ok&&d.success,d:d}})})
+      .then(function(x){
+        if(x.ok){f.reset();s.className='ok';s.textContent='¡Mensaje enviado! Gracias por escribirnos. Te responderemos pronto.';}
+        else throw new Error(x.d&&x.d.message);
+      })
+      .catch(function(){s.className='err';s.textContent='Vaya, algo ha fallado y no se ha enviado. Inténtalo de nuevo en un rato.';})
+      .then(function(){b.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>

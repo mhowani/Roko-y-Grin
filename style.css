@@ -176,3 +176,24 @@ section h2,.toc h2{font-size:clamp(2rem,1.5rem + 2vw,3rem);text-align:center;mar
 .cover-cast img{background:none;padding:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 0 rgba(0,0,0,.3))}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Contacto */
+.cover.short{min-height:auto;padding:5rem 1.25rem 3rem}
+.cover.short .logo{max-width:min(320px,70vw);margin:0 auto 1rem}
+.cover.short h1{font-size:clamp(2.2rem,1.6rem + 2.5vw,3.4rem);margin-bottom:.5rem}
+.contact{max-width:640px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.contact form{display:grid;gap:.5rem;background:#fff;border-radius:var(--radius);padding:clamp(1.25rem,4vw,2rem);box-shadow:0 8px 0 var(--paper-2)}
+.contact label{font-family:var(--font-display);font-weight:600;margin-top:.75rem}
+.contact input[type=text],.contact input[type=email],.contact textarea{font:inherit;width:100%;padding:.75rem 1rem;border:3px solid var(--paper-2);border-radius:16px;background:var(--paper);color:var(--ink)}
+.contact input:focus-visible,.contact textarea:focus-visible{outline:4px solid var(--violet);outline-offset:2px;border-color:var(--violet)}
+.contact .check{display:flex;gap:.75rem;align-items:flex-start;font-family:var(--font-body);font-weight:400;font-size:1rem;margin-top:1rem}
+.contact .check input{width:1.4rem;height:1.4rem;flex:none;margin-top:.2rem;accent-color:var(--red)}
+.contact .btn{justify-self:start;margin-top:1rem;border:0;cursor:pointer}
+.contact .btn:disabled{opacity:.6;cursor:wait}
+#form-status{min-height:1.7em;margin-top:.5rem;font-weight:700}
+#form-status.ok{color:var(--green-deep)}
+#form-status.err{color:var(--red-deep)}
+.privacy{margin-top:2rem;font-size:1rem;color:var(--ink-soft);line-height:1.6}
+.privacy h3{font-size:1.25rem;color:var(--ink);margin-bottom:.5rem}
+.privacy p+p{margin-top:.6rem}
+.back-bar.top-contact{left:auto;right:0}
