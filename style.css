@@ -174,3 +174,5 @@ section h2,.toc h2{font-size:clamp(2rem,1.5rem + 2vw,3rem);text-align:center;mar
 .cover .logo{background:none;padding:0;box-shadow:none;border-radius:0;
   filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 8px 0 rgba(0,0,0,.35))}
 .cover-cast img{background:none;padding:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 0 rgba(0,0,0,.3))}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
